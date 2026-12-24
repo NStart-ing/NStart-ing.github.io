@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>平安夜特别通道 · 老姐 亲启</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:
+    radial-gradient(140% 80% at 50% -20%, #21306b 0%, #131b44 38%, #0a0f26 70%, #05081a 100%);
+  color:#f4efe4;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.glowA,.glowB{position:fixed;pointer-events:none;border-radius:50%;filter:blur(60px)}
+.glowA{width:520px;height:420px;left:-160px;top:-120px;background:rgba(243,201,107,.10)}
+.glowB{width:480px;height:480px;right:-180px;bottom:-140px;background:rgba(96,140,255,.10)}
+.moon{position:fixed;right:24px;top:26px;width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%, #fffaf0, #f6e2b8 60%, #e6c98d);
+  box-shadow:0 0 30px 7px rgba(246,226,184,.26),0 0 80px 26px rgba(246,226,184,.09);
+  pointer-events:none;opacity:.72}
+.snowlayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fk{position:absolute;border-radius:50%;background:#fff;opacity:.65;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(var(--drift,20px),115vh,0)}
+}
+main{position:relative;z-index:2;width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:44px 22px 56px;overflow-x:hidden}
+section{width:100%;max-width:430px;min-width:0;display:none}
+section.on{display:block;animation:rise .8s cubic-bezier(.2,.75,.3,1) both}
+body.direct main{align-items:flex-start;padding-top:52px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{font-size:10.5px;letter-spacing:.26em;color:rgba(243,201,107,.78);text-align:center;margin:0 0 26px;font-weight:500}
+.serif{font-family:"Songti SC","SimSun",serif}
+h1{font-family:"Songti SC","SimSun",serif;font-size:23px;line-height:1.6;font-weight:600;text-align:center;margin:0 0 6px;letter-spacing:.02em}
+.sub{text-align:center;font-size:12.5px;color:rgba(244,239,228,.5);margin:0 0 34px;letter-spacing:.05em}
+.boxwrap{position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.box{position:relative;width:206px;height:172px;transition:transform .9s cubic-bezier(.3,.8,.3,1), opacity .6s;animation:idle 5.5s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.boxwrap.open .box{animation:none}
+.box .lid{
+  position:absolute;left:-9px;right:-9px;top:0;height:50px;border-radius:5px;
+  background:linear-gradient(175deg,#e2b782,#c08e58);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.35);
+  transform-origin:50% 100%;transition:transform .85s cubic-bezier(.4,.1,.2,1),opacity .6s
+}
+.box .lid span{font-family:"Songti SC","SimSun",serif;font-size:15px;letter-spacing:.32em;color:#5c3b1f;padding-left:.32em}
+.box .body{
+  position:absolute;left:0;right:0;bottom:0;height:126px;border-radius:4px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 2px,transparent 2px 7px),
+    linear-gradient(160deg,#d3a875,#a97b4b);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 26px 46px rgba(0,0,0,.55)
+}
+.box .tape{position:absolute;left:50%;top:0;bottom:0;width:30px;margin-left:-15px;
+  background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.22),rgba(255,255,255,.06));
+  border-left:1px dashed rgba(90,58,28,.35);border-right:1px dashed rgba(90,58,28,.35)}
+.box .mark{position:absolute;right:12px;bottom:12px;width:47px;height:31px;border:1.4px solid rgba(92,59,31,.42);border-radius:3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7.5px;color:rgba(92,59,31,.7);letter-spacing:.04em;line-height:1.35;text-align:center}
+.box .mark b{font-weight:400;font-size:8.5px;letter-spacing:0;line-height:1}
+.box .date{position:absolute;left:13px;bottom:13px;font-family:"Songti SC","SimSun",serif;font-size:10.5px;letter-spacing:.16em;
+  color:rgba(92,59,31,.6);border:1px dashed rgba(92,59,31,.35);padding:2px 6px 1px;border-radius:2px;transform:rotate(-4deg)}
+.box .lid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(rgba(255,255,255,.18),rgba(110,72,36,.16))}
+.halo{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(243,201,107,.28),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.prog{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:176px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b95c,#ffe6a8);border-radius:2px}
+.holdhint{text-align:center;font-size:12.5px;color:rgba(244,239,228,.55);letter-spacing:.14em;margin:18px 0 0}
+.bigapple{position:absolute;left:50%;top:46%;width:150px;transform:translate(-50%,-50%) scale(.15);opacity:0;
+  transition:transform 1.15s cubic-bezier(.18,.9,.3,1.15),opacity .75s;pointer-events:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.openline{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:"Songti SC","SimSun",serif;font-size:20px;letter-spacing:.12em;opacity:0;transform:translateY(10px);transition:all .9s .45s}
+.boxwrap.open .box{transform:translateY(26px) scale(.94);opacity:0}
+.boxwrap.open .lid{transform:translateY(-56px) rotateX(64deg);opacity:0}
+.boxwrap.open .bigapple{transform:translate(-50%,-50%) scale(1);opacity:1}
+.boxwrap.open .openline{opacity:1;transform:none}
+.boxwrap.open .prog,.boxwrap.open .holdhint{opacity:0;transition:opacity .4s}
+.applerow{display:flex;justify-content:center;gap:26px;margin:26px 0 30px}
+.tapapple{width:62px;height:auto;padding:0;border:0;background:none;cursor:pointer;opacity:.26;filter:grayscale(1) brightness(.7);transition:all .45s cubic-bezier(.2,.8,.3,1.2);transform:scale(.92)}
+.tapapple.lit{opacity:1;filter:none;transform:scale(1)}
+.tapapple.lit svg{filter:drop-shadow(0 8px 16px rgba(217,67,60,.45))}
+.tapcount{text-align:center;font-size:12px;color:rgba(244,239,228,.45);letter-spacing:.16em;margin:-8px 0 0}
+.qwrap{display:none}
+.qwrap.show{display:block;animation:rise .7s both}
+.qtext{font-family:"Songti SC","SimSun",serif;font-size:16px;line-height:1.75;text-align:center;margin:6px 0 34px;letter-spacing:.02em;color:#f0e9da}
+.sliderbox{padding:0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.16);outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#fff2cf,#e7b455);box-shadow:0 0 0 7px rgba(243,201,107,.13),0 5px 14px rgba(0,0,0,.45);cursor:pointer}
+.rlabels{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(244,239,228,.45);margin:16px 0 0;letter-spacing:.06em}
+.react{text-align:center;font-family:"Songti SC","SimSun",serif;font-size:15px;color:#f3c96b;height:24px;margin:22px 0 0;letter-spacing:.08em;transition:opacity .3s}
+.btn{display:block;width:100%;margin:26px auto 0;padding:15px;border:0;border-radius:999px;
+  background:linear-gradient(135deg,#f3c96b,#e0a53c);color:#3a2508;font-size:14.5px;font-weight:700;letter-spacing:.14em;
+  font-family:inherit;cursor:pointer;box-shadow:0 12px 30px rgba(224,165,60,.28);opacity:0;pointer-events:none;transition:opacity .5s}
+.btn.show{opacity:1;pointer-events:auto}
+.scan{display:none;padding-top:16px}
+.scan.show{display:block;animation:rise .6s both}
+.scanbar{height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3c96b,#fff0c4);transition:width 2.1s linear}
+.scantext{text-align:center;font-size:12px;color:rgba(244,239,228,.55);letter-spacing:.14em;margin:20px 0 0;height:18px}
+.scoreline{text-align:center;margin:2px 0 0}
+.score{font-family:"Songti SC","SimSun",serif;font-size:66px;font-weight:900;line-height:1;letter-spacing:-.01em;
+  background:linear-gradient(170deg,#fff6df,#f3c96b 55%,#d29a37);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score em{font-size:26px;font-style:normal;margin-left:2px;vertical-align:6px}
+.scorelabel{text-align:center;font-size:12px;color:rgba(244,239,228,.55);letter-spacing:.1em;margin:14px 0 30px}
+.card{position:relative;background:linear-gradient(158deg,#faf5e8,#eee0c6);color:#2a2118;border-radius:15px;padding:22px 20px 18px;
+  box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(90,65,30,.10);margin-bottom:16px}
+.card .ctitle{font-family:"Songti SC","SimSun",serif;font-size:16px;font-weight:900;letter-spacing:.24em;padding-bottom:14px;
+  border-bottom:1px solid rgba(90,65,30,.22);margin-bottom:16px}
+.rowline{display:flex;align-items:baseline;gap:12px;font-size:13.5px;line-height:2.15;color:#3b2e1e}
+.rowline b{font-family:"Songti SC","SimSun",serif;font-size:12px;color:#a8752a;letter-spacing:.1em;flex:none;width:34px}
+.card .cnote{margin-top:16px;padding-top:13px;border-top:1px dashed rgba(90,65,30,.28);font-size:11.5px;color:#7a6446;letter-spacing:.04em;line-height:1.9}
+.seal{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;border:1.6px solid rgba(176,54,44,.65);
+  color:rgba(176,54,44,.8);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:8.5px;line-height:1.35;letter-spacing:.05em;transform:rotate(-13deg);font-family:"Songti SC","SimSun",serif}
+.voucher{display:flex;background:#fdf9f0;color:#2a2118;border-radius:11px;overflow:hidden;margin-bottom:26px;
+  box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.vmain{flex:1;padding:17px 16px}
+.vno{display:block;font-size:9.5px;letter-spacing:.22em;color:#a8752a;margin-bottom:8px}
+.vname{display:block;font-family:"Songti SC","SimSun",serif;font-size:19px;font-weight:900;letter-spacing:.06em;margin-bottom:7px}
+.vdesc{display:block;font-size:11px;color:#7a6446;line-height:1.75;letter-spacing:.02em}
+.vside{flex:none;width:64px;border-left:1.6px dashed rgba(90,65,30,.35);background:#f4e9d4;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:"Songti SC","SimSun",serif;font-size:12px;letter-spacing:.2em;color:#8a6a33;line-height:1.9;writing-mode:vertical-rl}
+.sign{text-align:center;font-family:"Songti SC","SimSun",serif;font-size:13px;color:rgba(244,239,228,.62);letter-spacing:.1em;margin:0 0 30px;line-height:2}
+.eggbtn{display:block;margin:0 auto;width:44px;padding:0;border:0;background:none;cursor:pointer;opacity:.5;transition:opacity .3s}
+.eggbtn:active{opacity:1}
+.tiny{text-align:center;font-size:10.5px;color:rgba(244,239,228,.3);letter-spacing:.14em;margin:12px 0 0}
+.egg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:30px;
+  background:rgba(4,7,20,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.egg.on{display:flex;animation:fadein .5s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.eggcard{max-width:320px;text-align:center;animation:rise .7s .1s both}
+.eggcard p{font-family:"Songti SC","SimSun",serif;font-size:19px;line-height:2;letter-spacing:.06em;margin:0 0 26px;color:#fbf4e4}
+.eggcard .close{font-size:11.5px;letter-spacing:.24em;color:rgba(243,201,107,.75);background:none;border:1px solid rgba(243,201,107,.3);
+  padding:9px 22px;border-radius:999px;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="glowA"></div><div class="glowB"></div><div class="moon"></div>
+<div class="snowlayer" id="snowlayer"></div>
+<main>
+  <section id="s-box" class="on">
+    <p class="kicker">平安夜特别通道 · 限一位收件人</p>
+    <div class="boxwrap" id="boxwrap">
+      <div class="halo" id="halo"></div>
+      <div class="box">
+        <div class="body"><div class="tape"></div><div class="date">12·24</div><div class="mark"><b>▲▲</b>易碎<br>轻放</div></div>
+        <div class="lid"><span>老姐 亲启</span></div>
+      </div>
+      <div class="bigapple" id="bigapple"></div>
+      <p class="openline serif">老姐，平安夜好。</p>
+      <div class="prog"><i id="progFill"></i></div>
+    </div>
+    <p class="holdhint">按住包裹，不要松手</p>
+  </section>
+  <section id="s-test">
+    <p class="kicker">正在检测 · 偏心指数</p>
+    <h1 id="testTitle">请把这三颗平安果点亮</h1>
+    <p class="sub" id="testSub">一共两项，很快</p>
+    <div id="step1">
+      <div class="applerow" id="applerow"></div>
+      <p class="tapcount" id="tapcount">0 / 3</p>
+    </div>
+    <div class="qwrap" id="step2">
+      <p class="qtext">你上次说「别烦我」的时候，<br>其实想说的是——</p>
+      <div class="sliderbox">
+        <input type="range" id="slider" min="0" max="100" value="50">
+        <div class="rlabels"><span>懒得理你</span><span>想死你了</span></div>
+      </div>
+      <p class="react" id="react"></p>
+      <button class="btn" id="submitBtn">就这样</button>
+    </div>
+    <div class="scan" id="scan">
+      <div class="scanbar"><i id="scanFill"></i></div>
+      <p class="scantext" id="scanText">正在比对样本…</p>
+    </div>
+  </section>
+  <section id="s-result">
+    <p class="kicker">检测完成</p>
+    <div class="scoreline"><span class="score"><span id="num">0.0</span><em>%</em></span></div>
+    <p class="scorelabel">偏心指数 · 超过全国 99.7% 的老姐</p>
+    <div class="card">
+      <div class="ctitle">终 身 售 后 服 务 卡</div>
+      <div class="rowline"><b>一包</b><span>平安，全年无休，不接受调休</span></div>
+      <div class="rowline"><b>二包</b><span>健康，硬性指标，不接受故障</span></div>
+      <div class="rowline"><b>三包</b><span>随叫随到，节假日不加价</span></div>
+      <div class="cnote">签发日期：2026.12.24 · 签发人：你最不省心的那位<br>有效期：一辈子 · 不可转让，不可退货</div>
+      <div class="seal">平安夜<br>专用章</div>
+    </div>
+    <div class="voucher">
+      <div class="vmain">
+        <span class="vno">券号 1224-001</span>
+        <span class="vname">随叫随到券 ×1</span>
+        <span class="vdesc">凭此券可兑换一次「指哪打哪」服务：<br>跑腿、拎东西、当司机、陪你逛街，任选其一。</span>
+      </div>
+      <div class="vside">截图有效</div>
+    </div>
+    <p class="sign">—— 2026 平安夜，你那个不太会说话的弟/妹</p>
+    <button class="eggbtn" id="eggBtn" aria-label="彩蛋"></button>
+    <p class="tiny">连点这颗苹果，还有一句</p>
+  </section>
+</main>
+<div class="egg" id="egg">
+  <div class="eggcard">
+    <p>数据是编的。<br>「想你」是真的。</p>
+    <button class="close" id="eggClose">收下</button>
+  </div>
+</div>
+<script>
+(function(){
+  function appleSVG(id){
+    return '<svg viewBox="0 0 200 216" width="100%" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs><radialGradient id="g'+id+'" cx="34%" cy="26%" r="82%">'
+      +'<stop offset="0%" stop-color="#ff8a7a"/><stop offset="42%" stop-color="#e0453f"/>'
+      +'<stop offset="100%" stop-color="#8a1c20"/></radialGradient></defs>'
+      +'<path d="M100 62 C 68 36, 24 50, 20 100 C 16 152, 58 200, 100 200 C 142 200, 184 152, 180 100 C 176 50, 132 36, 100 62 Z" fill="url(#g'+id+')"/>'
+      +'<path d="M100 62 C 88 54, 74 54, 64 62" stroke="#ffb3a8" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>'
+      +'<ellipse cx="62" cy="94" rx="17" ry="27" transform="rotate(-24 62 94)" fill="#fff" opacity=".26"/>'
+      +'<path d="M100 64 C 100 46, 105 32, 114 22" stroke="#6b4a2a" stroke-width="7.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M114 28 C 134 12, 160 16, 163 23 C 154 45, 128 48, 114 28 Z" fill="#3f7a4f"/>'
+      +'<path d="M120 26 C 133 20, 148 20, 158 24" stroke="#5e9c6a" stroke-width="2" fill="none" opacity=".7"/>'
+      +'</svg>';
+  }
+  var layer = document.getElementById('snowlayer');
+  for(var i=0;i<46;i++){
+    var s = document.createElement('span');
+    s.className='fk';
+    var sz = (Math.random()*2.6+1.1).toFixed(1);
+    s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*-100)+'vh';
+    s.style.opacity=(Math.random()*0.55+0.2).toFixed(2);
+    s.style.animationDuration=(Math.random()*12+9).toFixed(1)+'s';
+    s.style.animationDelay=(-Math.random()*18).toFixed(1)+'s';
+    s.style.setProperty('--drift',(Math.random()*70-35).toFixed(0)+'px');
+    layer.appendChild(s);
+  }
+  var boxwrap=document.getElementById('boxwrap'),
+      progFill=document.getElementById('progFill'),
+      halo=document.getElementById('halo'),
+      holding=false, startT=0, raf=null, opened=false;
+  var HOLD_MS=1700;
+  document.getElementById('bigapple').innerHTML = appleSVG('big');
+  function tick(){
+    if(!holding||opened) return;
+    var p=Math.min(1,(performance.now()-startT)/HOLD_MS);
+    progFill.style.width=(p*100)+'%';
+    halo.style.opacity=(p*0.9).toFixed(2);
+    if(p>=1){ finish(); return; }
+    raf=requestAnimationFrame(tick);
+  }
+  function begin(e){
+    if(opened) return;
+    e.preventDefault();
+    holding=true; startT=performance.now(); raf=requestAnimationFrame(tick);
+  }
+  function abort(){
+    if(opened) return;
+    holding=false; cancelAnimationFrame(raf);
+    progFill.style.width='0%'; halo.style.opacity=0;
+  }
+  function finish(){
+    opened=true; holding=false; cancelAnimationFrame(raf);
+    progFill.style.width='100%';
+    boxwrap.classList.add('open');
+    halo.style.opacity='1';
+    setTimeout(function(){ halo.style.opacity='0'; },900);
+    setTimeout(function(){
+      document.getElementById('s-box').classList.remove('on');
+      document.getElementById('s-test').classList.add('on');
+    },2300);
+  }
+  boxwrap.addEventListener('pointerdown',begin);
+  boxwrap.addEventListener('pointerup',abort);
+  boxwrap.addEventListener('pointercancel',abort);
+  boxwrap.addEventListener('pointerleave',abort);
+  boxwrap.addEventListener('contextmenu',function(e){e.preventDefault();});
+  var row=document.getElementById('applerow'), taps=0;
+  for(var k=0;k<3;k++){
+    (function(idx){
+      var b=document.createElement('button');
+      b.className='tapapple';
+      b.innerHTML=appleSVG('t'+idx);
+      b.addEventListener('click',function(){
+        if(b.classList.contains('lit')) return;
+        b.classList.add('lit'); taps++;
+        document.getElementById('tapcount').textContent=taps+' / 3';
+        if(taps===3){ setTimeout(toStep2,520); }
+      });
+      row.appendChild(b);
+    })(k);
+  }
+  function toStep2(){
+    document.getElementById('step1').style.display='none';
+    document.getElementById('testTitle').textContent='第二项 · 请诚实作答';
+    document.getElementById('testSub').textContent='只有这一题，滑一下就好';
+    document.getElementById('step2').classList.add('show');
+  }
+  var slider=document.getElementById('slider'),
+      reactEl=document.getElementById('react'),
+      submitBtn=document.getElementById('submitBtn'),
+      touched=false;
+  function reactFor(v){
+    if(v<25) return '……嘴还挺硬';
+    if(v<50) return '嗯，继续演';
+    if(v<78) return '露馅了';
+    return '就知道。别装了';
+  }
+  function onSlide(){
+    var v=+slider.value;
+    reactEl.textContent=reactFor(v);
+    if(!touched){ touched=true; submitBtn.classList.add('show'); }
+  }
+  slider.addEventListener('input',onSlide);
+  slider.addEventListener('change',onSlide);
+  slider.addEventListener('pointerup',onSlide);
+  reactEl.textContent='左右滑一下';
+  submitBtn.addEventListener('click',function(){
+    document.getElementById('step2').style.display='none';
+    document.getElementById('testTitle').textContent='正在生成报告';
+    document.getElementById('testSub').textContent='别急，快好了';
+    document.getElementById('scan').classList.add('show');
+    setTimeout(function(){ document.getElementById('scanFill').style.width='100%'; },60);
+    var texts=['正在比对样本…','正在核对偏心记录…','正在计算你的容忍度…','正在盖章…'];
+    var ti=0;
+    var iv=setInterval(function(){
+      ti++;
+      if(ti<texts.length) document.getElementById('scanText').textContent=texts[ti];
+    },520);
+    setTimeout(function(){ clearInterval(iv); goResult(); },2350);
+  });
+  var numEl=document.getElementById('num'), counted=false;
+  function countUp(){
+    if(counted) return; counted=true;
+    var target=99.7, t0=performance.now(), dur=1700;
+    function step(t){
+      var p=Math.min(1,(t-t0)/dur);
+      var e=1-Math.pow(1-p,3);
+      numEl.textContent=(target*e).toFixed(1);
+      if(p<1) requestAnimationFrame(step); else numEl.textContent='99.7';
+    }
+    requestAnimationFrame(step);
+  }
+  function goResult(){
+    document.getElementById('s-test').classList.remove('on');
+    document.getElementById('s-result').classList.add('on');
+    setTimeout(countUp,260);
+  }
+  var eggBtn=document.getElementById('eggBtn'), egg=document.getElementById('egg'), eggTaps=0, tapTimer=null;
+  eggBtn.innerHTML=appleSVG('egg');
+  eggBtn.addEventListener('click',function(){
+    eggTaps++;
+    clearTimeout(tapTimer);
+    tapTimer=setTimeout(function(){ eggTaps=0; },1600);
+    if(eggTaps>=5){ eggTaps=0; egg.classList.add('on'); }
+  });
+  document.getElementById('eggClose').addEventListener('click',function(){
+    egg.classList.remove('on');
+  });
+  if(location.hash==='#result'){
+    document.body.classList.add('direct');
+    document.getElementById('s-box').classList.remove('on');
+    document.getElementById('s-result').classList.add('on');
+    numEl.textContent='99.7';
+  }
+})();
+</script>
+</body>
+</html>
